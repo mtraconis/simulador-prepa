@@ -88,9 +88,9 @@ puntos = pd.concat(
         capa(
             localidades[acercadas],
             VERDE,
-            300 + 40 * np.sqrt(localidades.loc[acercadas, "jovenes_15a17"]),
+            1500 + 60 * np.sqrt(localidades.loc[acercadas, "jovenes_15a17"]),
         ),
-        capa(nueva.to_frame().T, AMARILLO, 1500),
+        capa(nueva.to_frame().T, AMARILLO, 4000),
     ],
     ignore_index=True,
 ).dropna(subset=["lat", "lon"])
