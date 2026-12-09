@@ -85,12 +85,10 @@ puntos = pd.concat(
     [
         capa(prepas, AZUL, 300),
         capa(siguen_lejos, ROJO, 300 + 40 * np.sqrt(siguen_lejos["jovenes_15a17"])),
-        capa(
-            localidades[acercadas],
-            VERDE,
-            6000,
-        ),
+        # La prepa nueva va antes que las verdes: así no las tapa, porque
+        # las localidades que acerca siempre quedan a pocos km de ella.
         capa(nueva.to_frame().T, AMARILLO, 12000),
+        capa(localidades[acercadas], VERDE, 6000),
     ],
     ignore_index=True,
 ).dropna(subset=["lat", "lon"])
