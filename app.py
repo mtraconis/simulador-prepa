@@ -20,12 +20,22 @@ def cargar_datos():
 
 localidades, prepas = cargar_datos()
 
-lejanas = localidades[localidades["km_prepa"] > UMBRAL_KM]
+radio_km = st.slider(
+    "Una prepa queda lejos a partir de (km)",
+    min_value=1,
+    max_value=20,
+    value=UMBRAL_KM,
+)
+
+lejanas = localidades[localidades["km_prepa"] > radio_km]
 
 col1, col2, col3 = st.columns(3)
-col1.metric("Preparatorias", f"{len(prepas):,}")
-col2.metric(f"Localidades a más de {UMBRAL_KM} km", f"{len(lejanas):,}")
-col3.metric("Jóvenes de 15 a 17 en ellas", f"{int(lejanas['jovenes_15a17'].sum()):,}")
+col1.metric(
+    f"Jóvenes de 15 a 17 que viven a más de {radio_km} km",
+    f"{int(lejanas['jovenes_15a17'].sum()):,}",
+)
+col2.metric(f"Localidades a más de {radio_km} km", f"{len(lejanas):,}")
+col3.metric("Preparatorias", f"{len(prepas):,}")
 
 puntos = pd.concat(
     [
@@ -51,6 +61,6 @@ puntos = pd.concat(
 
 st.map(puntos, latitude="lat", longitude="lon", color="color", size="tamano")
 st.caption(
-    f"🔴 Localidades a más de {UMBRAL_KM} km de una preparatoria · 🔵 Preparatorias. "
+    f"🔴 Localidades a más de {radio_km} km de una preparatoria · 🔵 Preparatorias. "
     "Distancias en línea recta."
 )
